@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Comments App</title>
+
+  <!-- ✅ CSS FILE ATTACHED HERE -->
+  <style>
+    /* 🌐 Body */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+    }
+
+    /* 🔝 Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #000;
+      color: white;
+      padding: 15px 30px;
+    }
+
+    .menu {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .menu li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .menu li a:hover {
+      color: #ccc;
+    }
+
+    /* 🔍 Search */
+    #search {
+      padding: 6px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    #searchBtn {
+      padding: 6px 12px;
+      background: #333;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    #searchBtn:hover {
+      background: #555;
+    }
+
+    /* 📊 Title */
+    .title {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    /* 📊 Table */
+    table {
+      width: 90%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    th {
+      background: #000;
+      color: white;
+      padding: 10px;
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+      background: #f1f1f1;
+    }
+
+    /* 🔻 Footer */
+    .footer {
+      text-align: center;
+      padding: 15px;
+      background: #000;
+      color: white;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🔝 Navbar -->
+  <nav class="navbar">
+    <h2>My Website</h2>
+
+    <ul class="menu">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+
+    <!-- 🔍 Search -->
+    <div>
+      <input type="text" id="search" placeholder="Search...">
+      <button id="searchBtn">Search</button>
+    </div>
+  </nav>
+
+  <!-- 📊 Table -->
+  <h2 class="title">Comments Table</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>User Name</th>
+        <th>Comment</th>
+        <th>Post ID</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+
+  <!-- 🔻 Footer -->
+  <footer class="footer">
+    <p>© 2026 My Website | All Rights Reserved</p>
+  </footer>
+
+  <!-- ✅ JS FILE ATTACHED HERE -->
+  <script>
+    let comments = [];
+
+    /* 📥 Fetch Data */
+    fetch('https://jsonplaceholder.typicode.com/comments')
+      .then(response => response.json())
+      .then(data => {
+        comments = data;
+        displayData(comments);
+      });
+
+    /* 📊 Display Data */
+    function displayData(data) {
+      let tableBody = document.getElementById("tableBody");
+      tableBody.innerHTML = "";
+
+      data.slice(0, 20).forEach(item => {
+        let row = `
+          <tr>
+            <td>${item.id}</td>
+            <td>${item.name}</td>
+            <td>${item.body}</td>
+            <td>${item.postId}</td>
+          </tr>
+        `;
+        tableBody.innerHTML += row;
+      });
+    }
+
+    /* 🔍 Search */
+    document.getElementById("searchBtn").addEventListener("click", () => {
+      let value = document.getElementById("search").value.toLowerCase();
+
+      let filtered = comments.filter(item =>
+        item.name.toLowerCase().includes(value) ||
+        item.body.toLowerCase().includes(value)
+      );
+
+      displayData(filtered);
+    });
+  </script>
+
+</body>
+</html>
